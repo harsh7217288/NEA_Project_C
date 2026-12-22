@@ -178,3 +178,32 @@ streamlit run dashboard/app.py
 This model is a project-level educational analysis. Where relevant, results are compared
 against NASA/JPL CNEOS data, but this project is not a substitute for CNEOS's official
 risk assessments.
+
+## Reproduce the classification experiment
+
+The dashboard is a future integration. This experiment predicts a catalog label. See the
+[evaluation](reports/ml/Evaluation.md), [dictionary](data/Dictionary.md) and [phase log](PROGRESS.md).
+
+Use Python 3.12 in a fresh virtual environment. On Apple Silicon install OpenMP with
+`brew install libomp`. On Linux ensure libgomp is available. On Windows use 64-bit Python
+with the Visual C++ runtime. From the repository root run `python -m venv .venv` and
+activate with `source .venv/bin/activate` or `.venv\Scripts\Activate.ps1` in PowerShell.
+Download [Kaggle](https://www.kaggle.com/datasets/sameepvani/nasa-nearest-earth-objects)
+and copy only neo_v2.csv to data/raw/neo_data.csv. Preserve the bytes for hash comparison.
+
+```sh
+python -m pip install -r requirements-ml.txt
+python -m src.train
+python -m src.report
+python -m unittest discover -s tests
+python -m src.example
+jupyter-nbconvert --to notebook --execute --inplace notebooks/02_grouped_analysis.ipynb
+```
+
+The pinned ML environment is separate from the team's broader requirements.
+CPU training regenerates local models, processed splits, thresholds and reports.
+Use `from src.asteroid import predict` and pass a dictionary like `src/example.py`.
+Ship src/asteroid.py with models/asteroid.joblib and matching dependencies.
+Load only trusted artifacts. The bundle stores the pipeline and the decision threshold.
+Use predict(record)['hazardous'] for the decision. The pipeline's default predict
+method uses a different cutoff. The score is for ranking only.

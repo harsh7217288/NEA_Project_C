@@ -1,0 +1,58 @@
+{
+  "source": "sameepvani/nasa-nearest-earth-objects/neo_v2.csv",
+  "sha256": "61b67ccfd0c4b01b0c628ee7c9a32cba0149b5e1fe56619bbae1373bbd5b3e66",
+  "shape": [
+    90836,
+    10
+  ],
+  "types": {
+    "id": "int64",
+    "name": "object",
+    "est_diameter_min": "float64",
+    "est_diameter_max": "float64",
+    "relative_velocity": "float64",
+    "miss_distance": "float64",
+    "orbiting_body": "object",
+    "sentry_object": "bool",
+    "absolute_magnitude": "float64",
+    "hazardous": "bool"
+  },
+  "seed": 42,
+  "inputs": [
+    "est_diameter_min",
+    "est_diameter_max",
+    "relative_velocity",
+    "miss_distance",
+    "absolute_magnitude"
+  ],
+  "selected": "Tuned",
+  "threshold": 0.12795306742191315,
+  "features": [
+    "est_diameter_min",
+    "est_diameter_max",
+    "relative_velocity",
+    "miss_distance",
+    "absolute_magnitude",
+    "energy_proxy"
+  ],
+  "tuned_features": [
+    "est_diameter_min",
+    "est_diameter_max",
+    "relative_velocity",
+    "miss_distance",
+    "absolute_magnitude",
+    "energy_proxy"
+  ],
+  "parameters": {
+    "n_estimators": 60,
+    "max_depth": 2,
+    "learning_rate": 0.2,
+    "subsample": 0.7,
+    "colsample_bytree": 1,
+    "min_child_weight": 20,
+    "gamma": 0,
+    "reg_alpha": 0,
+    "reg_lambda": 5,
+    "scale_pos_weight": 1
+  }
+}

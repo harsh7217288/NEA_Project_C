@@ -13,3 +13,6 @@ streamlit
 jupyter
 shap
 imbalanced-learn
+joblib
+nbconvert
+ipykernel

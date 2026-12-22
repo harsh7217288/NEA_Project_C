@@ -28,3 +28,7 @@ data/processed/*
 *.pkl
 *.joblib
 *.h5
+.mpl/
+install.log
+reports/ml/figures/encounters.html
+reports/ml/thresholds.csv
