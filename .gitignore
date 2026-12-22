@@ -13,13 +13,17 @@ __pycache__/
 # Data (raw/large files — keep repo light; document how to regenerate instead)
 data/raw/*
 data/processed/*
-!data/raw/.gitkeep
+!data/raw/.gitkeep   #.gitkeep is used to track the empty folders
 !data/processed/.gitkeep
+
 
 # OS/editor junk
 .DS_Store
 .vscode/
 .idea/
+harsh.txt
+practice.ipynb   
+
 
 # Streamlit
 .streamlit/secrets.toml
